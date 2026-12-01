@@ -5,11 +5,11 @@ Feature: Purchase journey
   Scenario: Customer buys two products and sees them in order history
     Given the user is logged in
     When the user adds the following products to the cart
-      |ADIDAS ORIGINAL|
-      |ZARA COAT 3|
+      | ADIDAS ORIGINAL |
+      | ZARA COAT 3     |
     Then the cart badge shows the number of products added
     When the user opens the cart
-    And the cart shows the selected products with the correct total
+    Then the cart shows the selected products with the correct total
     When the user checks out to "India" and places the order
     Then the order confirmation shows one order ID per product
     And the orders appear in the order history

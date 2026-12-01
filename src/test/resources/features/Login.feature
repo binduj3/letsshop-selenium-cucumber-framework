@@ -1,4 +1,5 @@
-Feature: Login page related functionality
+@login
+Feature: Registered users can log in to access the store
 
   @smoke @LOG-02
   Scenario: Successful login with valid credentials
