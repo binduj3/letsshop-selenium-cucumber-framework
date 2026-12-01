@@ -17,6 +17,15 @@ public class LoginPage extends BasePage {
     @FindBy(id = "login")
     public WebElement loginButton;
 
+    @FindBy(css = "div.toast-message")
+    public WebElement toastLocator;
+
+    @FindBy(xpath = "//input[@id='userEmail']/following-sibling::div[contains(@class,'invalid-feedback')]")
+    public WebElement emailErrorMessage;
+
+    @FindBy(xpath = "//input[@id='userPassword']/following-sibling::div[contains(@class,'invalid-feedback')]")
+    public WebElement passwordErrorMessage;
+
     public void login(String email, String password) {
         log.info("Logging in as {}", email);
         sendText(email, emailField);
@@ -31,6 +40,24 @@ public class LoginPage extends BasePage {
         } catch (TimeoutException e) {
             return false;
         }
+    }
+
+    public String getToastMessage()
+    {
+        waitForElementToBeVisible(toastLocator);
+        return toastLocator.getText().trim();
+    }
+
+    public String getEmailErrorMessage()
+    {
+        waitForElementToBeVisible(emailErrorMessage);
+        return emailErrorMessage.getText().trim();
+    }
+
+    public String getPasswordErrorMessage()
+    {
+        waitForElementToBeVisible(passwordErrorMessage);
+       return passwordErrorMessage.getText().trim();
     }
 
 }
