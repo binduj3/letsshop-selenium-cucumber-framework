@@ -5,6 +5,8 @@ import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
+import static io.github.binduj3.letsshop.driver.DriverManager.getDriver;
+
 
 public class LoginPage extends BasePage {
 
@@ -25,6 +27,9 @@ public class LoginPage extends BasePage {
 
     @FindBy(xpath = "//input[@id='userPassword']/following-sibling::div[contains(@class,'invalid-feedback')]")
     public WebElement passwordErrorMessage;
+
+    @FindBy(xpath = "//a[@routerlink='/auth/register']")
+    public WebElement registerButton;
 
     public void login(String email, String password) {
         log.info("Logging in as {}", email);
@@ -60,4 +65,13 @@ public class LoginPage extends BasePage {
        return passwordErrorMessage.getText().trim();
     }
 
+    public void proceedToRegisterPage()
+    {
+        click(registerButton);
+    }
+
+    public void proceedToLoginPage()
+    {
+        getDriver().get(ConfigReader.read("url"));
+    }
 }

@@ -32,16 +32,12 @@ public class LoginSteps {
         pages.loginPage().login(email, ConfigReader.read("LETSSHOP_PASSWORD"));
     }
 
-    @Then("the user is taken to dashboard page")
-    public void theUserIsTakenToDashboardPage() {
-        assertTrue(pages.dashboardPage().isDisplayed(), "Dashboard page is not displayed");
-    }
-
-    @Given("the user is logged in")
+     @Given("the user is logged in")
     public void theUserIsLoggedIn() {
         String email = ConfigReader.read("email");
         context.setRegisteredEmail(email);
         pages.loginPage().login(email, ConfigReader.read("LETSSHOP_PASSWORD"));
+        assertTrue(pages.dashboardPage().isDisplayed());
     }
 
     @When("the user logs in with email {string} and password {string}")

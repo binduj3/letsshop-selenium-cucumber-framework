@@ -43,4 +43,9 @@ public class DashboardSteps {
     public void theUserOpensTheCart() {
         pages.dashboardPage().proceedToCartPage();
     }
+
+    @Then("the user is taken to the dashboard page")
+    public void theUserIsTakenToTheDashboardPage() {
+        assertTrue(pages.dashboardPage().isDisplayed(),"Dashboard page is not displayed");
+    }
 }

@@ -21,6 +21,7 @@
         <surefire.version>3.6.1</surefire.version>
         <log4j.version>2.26.1</log4j.version>
         <jackson.version>3.3.0</jackson.version>
+        <datafaker.version>3.0.0</datafaker.version>   <!-- in <properties> -->
     </properties>
 
     <dependencyManagement>
@@ -108,6 +109,12 @@
             <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>${jackson.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>net.datafaker</groupId>
+            <artifactId>datafaker</artifactId>
+            <version>${datafaker.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

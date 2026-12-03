@@ -5,7 +5,7 @@ Feature: Login
   Scenario: Successful login with valid credentials
     Given the user is on the login page
     When the user logs in with valid credentials
-    Then the user is taken to dashboard page
+    Then the user is taken to the dashboard page
 
   @regression @LOG-03
   Scenario Outline: Login fails with invalid credentials
@@ -13,10 +13,10 @@ Feature: Login
     When the user logs in with email "<email>" and password "<password>"
     Then the login error "Incorrect email or password." is shown
     Examples:
-      | case                  | email                         | password  |
-      | wrong password        | rahulshettyacademy | Wrong@123 |
-      | unregistered email    | unknown@example.com           | Wrong@123 |
-      | badly formatted email | user@example                  | Wrong@123 |
+      | case                  | email               | password  |
+      | wrong password        | rahul@gmail.com     | Wrong@123 |
+      | unregistered email    | unknown@example.com | Wrong@123 |
+      | badly formatted email | user@example        | Wrong@123 |
 
 
   @regression @LOG-04

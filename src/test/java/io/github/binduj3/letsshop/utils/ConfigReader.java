@@ -14,7 +14,7 @@ import java.util.Properties;
 public final class ConfigReader {
 
     private static final String CONFIG_FILE = Constants.CONFIG_FILE_PATH;
-    private static final Properties FILE = load();
+    private static final Properties FILE = Reader.load(CONFIG_FILE);
 
     private ConfigReader() {
     }

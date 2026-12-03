@@ -15,6 +15,7 @@ public class TestContext {
 
     private final List<String> orderIds = new ArrayList<>();
     private String registeredEmail;
+    private String registeredPassword;
     public final Map<String, BigDecimal> productPrices = new LinkedHashMap<>();
 
     // --- order IDs (set on the confirmation page, checked in Order History)
@@ -37,6 +38,17 @@ public class TestContext {
         }
         return registeredEmail;
     }
+
+    public String getRegisteredPassword() {
+        if (registeredPassword == null) {
+            throw new IllegalStateException("No password registered yet in this scenario");
+        }
+        return registeredPassword;
+    }
+    public void setRegisteredPassword(String password) {
+        this.registeredPassword = password;
+    }
+
 
     public void addProduct(String productName, BigDecimal price) {
         productPrices.put(productName, price);

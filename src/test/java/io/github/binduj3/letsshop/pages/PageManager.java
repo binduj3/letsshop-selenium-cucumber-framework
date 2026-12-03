@@ -16,6 +16,7 @@ public class PageManager {
     private CheckoutPage checkoutPage;
     private ConfirmationPage confirmationPage;
     private OrderHistoryPage orderHistoryPage;
+    private RegistrationPage registrationPage;
 
     public LoginPage loginPage() {
         if (loginPage == null) {
@@ -58,5 +59,12 @@ public class PageManager {
             orderHistoryPage = new OrderHistoryPage();
         }
         return orderHistoryPage;
+    }
+
+    public RegistrationPage registrationPage() {
+        if (registrationPage == null) {
+            registrationPage = new RegistrationPage();
+        }
+        return registrationPage;
     }
 }
