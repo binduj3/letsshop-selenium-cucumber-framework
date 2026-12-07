@@ -17,7 +17,7 @@ import static io.github.binduj3.letsshop.driver.DriverManager.*;
  */
 public class Hooks extends CommonMethods {
     private static final Logger log = LogManager.getLogger(Hooks.class);
-    @Before
+    @Before("not @api")
     public void setUp(Scenario scenario) {
         log.info("Before Scenario,opening browser {}", scenario.getName());
         openBrowser();
@@ -25,7 +25,7 @@ public class Hooks extends CommonMethods {
                 + " | thread: " + Thread.currentThread().getName());
     }
 
-    @After
+    @After("not @api")
     public void tearDown(Scenario scenario) {
         try {
             if (scenario.isFailed() && hasDriver()) {

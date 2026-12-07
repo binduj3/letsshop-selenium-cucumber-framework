@@ -1,5 +1,7 @@
 package io.github.binduj3.letsshop.context;
 
+import org.jspecify.annotations.Nullable;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -17,6 +19,36 @@ public class TestContext {
     private String registeredEmail;
     private String registeredPassword;
     public final Map<String, BigDecimal> productPrices = new LinkedHashMap<>();
+
+    public String token;
+    public String userId;
+
+    public String deleteMessage;
+
+    public void setDeleteMessage(String deleteMessage) {
+        this.deleteMessage = deleteMessage;
+    }
+
+    public String getDeleteMessage() {
+        return deleteMessage;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
+
+    public String getUserId() {
+        return userId;
+    }
 
     // --- order IDs (set on the confirmation page, checked in Order History)
     public void addOrderIds(List<String> ids) {
@@ -45,6 +77,7 @@ public class TestContext {
         }
         return registeredPassword;
     }
+
     public void setRegisteredPassword(String password) {
         this.registeredPassword = password;
     }
@@ -70,6 +103,4 @@ public class TestContext {
     public BigDecimal getExpectedTotal() {
         return productPrices.values().stream().reduce(BigDecimal.ZERO, BigDecimal::add);
     }
-
-
 }
