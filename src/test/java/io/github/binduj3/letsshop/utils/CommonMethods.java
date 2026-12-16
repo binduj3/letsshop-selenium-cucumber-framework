@@ -151,6 +151,12 @@ public class CommonMethods {
                 .withMessage("Toast '" + expectedText + "' did not appear")
                 .until(ExpectedConditions.textToBePresentInElementLocated(By.cssSelector("#toast-container .toast-message"), expectedText));
     }
+
+    /** Writes a key into the current site's localStorage. The browser must already be on the site's origin. */
+    public void setLocalStorageItem(String key, String value) {
+        ((JavascriptExecutor) getDriver())
+                .executeScript("window.localStorage.setItem(arguments[0], arguments[1]);", key, value);
+    }
  }
 
 

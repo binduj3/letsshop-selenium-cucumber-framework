@@ -3,6 +3,8 @@ package io.github.binduj3.letsshop.steps;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import io.github.binduj3.letsshop.api.AuthApi;
+import io.github.binduj3.letsshop.api.models.LoginResponse;
 import io.github.binduj3.letsshop.context.TestContext;
 import io.github.binduj3.letsshop.utils.ConfigReader;
 import io.github.binduj3.letsshop.pages.PageManager;
@@ -61,5 +63,15 @@ public class LoginSteps {
      }
 
      assertEquals(errorMessage,message,"Wrong login error message");
+    }
+
+    @Given("the user is logged in through the API")
+    public void theUserIsLoggedInThroughTheAPI() {
+        LoginResponse response = AuthApi.login(ConfigReader.read("email"), ConfigReader.read("LETSSHOP_PASSWORD"));
+        context.setToken(response.token());       // so API steps later in the scenario can reuse it
+        context.setUserId(response.userId());
+
+        pages.loginPage().loginWithToken(response.token());
+        assertTrue(pages.dashboardPage().isLoggedIn(), "Token login failed: the dashboard never showed logged-in content");
     }
 }

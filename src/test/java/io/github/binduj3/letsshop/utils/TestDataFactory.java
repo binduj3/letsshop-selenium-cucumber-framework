@@ -1,7 +1,6 @@
 package io.github.binduj3.letsshop.utils;
 
 import io.github.binduj3.letsshop.models.RegistrationData;
-import io.github.binduj3.letsshop.models.UserTestData;
 import net.datafaker.Faker;
 
 import java.util.UUID;

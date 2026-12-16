@@ -14,6 +14,9 @@ public class DashboardPage extends BasePage {
     @FindBy(xpath="//button[@routerlink='/dashboard/cart']")
     public WebElement cartLink;
 
+    @FindBy(xpath = "//button[@routerlink='/dashboard/myorders']")
+    public WebElement ordersLink;
+
     public boolean isDisplayed() {
         try {
             waitForUrl(ConfigReader.read("dashboardUrl"));
@@ -60,5 +63,19 @@ public class DashboardPage extends BasePage {
   }
 
 
+
+    /** True only if the app shows logged-in content; a URL check alone can pass before the redirect to login. */
+    public boolean isLoggedIn() {
+        try {
+            waitForElementToBeVisible(cartLink);
+            return true;
+        } catch (TimeoutException e) {
+            return false;
+        }
+    }
+
+    public void proceedToOrderHistory() {
+        click(ordersLink);
+    }
 
 }
