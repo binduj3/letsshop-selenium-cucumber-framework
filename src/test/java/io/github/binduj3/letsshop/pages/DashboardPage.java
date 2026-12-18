@@ -64,10 +64,14 @@ public class DashboardPage extends BasePage {
 
 
 
-    /** True only if the app shows logged-in content; a URL check alone can pass before the redirect to login. */
+    @FindBy(id = "res")
+    public WebElement resultsCount;
+
+    /** Logged in = the dashboard finished loading as this user (works with any number of products, even 0). */
     public boolean isLoggedIn() {
         try {
-            waitForElementToBeVisible(cartLink);
+            waitForSpinnerToDisappear();
+            waitForElementToBeVisible(resultsCount);
             return true;
         } catch (TimeoutException e) {
             return false;

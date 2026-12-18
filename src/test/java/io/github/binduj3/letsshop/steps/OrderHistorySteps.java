@@ -26,10 +26,11 @@ public class OrderHistorySteps {
 
     @Then("the orders appear in the order history")
     public void theOrdersAppearInTheOrderHistory() {
-        assertTrue(pages.orderHistoryPage().isDisplayed());
+        assertTrue(pages.orderHistoryPage().isDisplayed(),"Order history is not displayed");
 
       List<String> ids=  pages.orderHistoryPage().getOrderIds();
-      assertTrue(ids.containsAll(context.getOrderIds()));
+        assertTrue(ids.containsAll(context.getOrderIds()),
+                "Expected orders " + context.getOrderIds() + " in history, but found " + ids);
 
     }
 }
